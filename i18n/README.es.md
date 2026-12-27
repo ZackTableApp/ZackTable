@@ -14,6 +14,12 @@
   <strong>Español</strong>
 </p>
 <p align="center">
+  <a href="https://github.com/ZackTableApp/ZackTable/releases/download/v2026.12.27-13/ZackTable-2026.12.27-13-arm64-preview.dmg"><strong>⬇ Descargar la versión de prueba para Mac (.dmg)</strong></a> ·
+  <a href="https://github.com/ZackTableApp/ZackTable/releases/tag/v2026.12.27-13">Novedades y SHA-256</a><br>
+  <strong>2026.12.27 · Compilación 13</strong> · Apple silicon · macOS 14 o posterior<br>
+  <em>Esta versión de prueba lleva una firma ad hoc y no está notarizada por Apple. macOS puede bloquear el primer inicio.</em>
+</p>
+<p align="center">
   <a href="https://github.com/ZackTableApp/ZackTable/discussions/categories/ideas"><strong>Proponer una idea</strong></a> ·
   <a href="https://github.com/ZackTableApp/ZackTable/discussions/categories/q-a">Hacer una pregunta</a> ·
   <a href="https://github.com/ZackTableApp/ZackTable/issues/new?template=bug_report.md">Informar de un error</a>
@@ -23,12 +29,12 @@ En alemán, *zack!* *【tsak】* significa «¡así de rápido!»
 
 Tu asistente de IA dice que el ticket está cerrado. ¿Seguro? Pulsa **⌘P**, escribe unas letras y ¡*zack*! Ahí tienes la tabla. Comprueba el estado y echa un vistazo a las notas. ¿Siguen ahí las dos?
 
-**ZackTable** es un cliente ligero de PostgreSQL para Mac. Lo creé con SwiftUI y AppKit para darle una interfaz nativa, limpia y agradable a la vista, por la que puedas moverte con rapidez. La app está disponible en inglés y alemán.
+**ZackTable** es una app ligera y nativa para Mac, creada con SwiftUI y AppKit. Pulsa **Nueva conexión** y elige un icono. Con **PostgreSQL** puedes hacer consultas y revisar cambios. **MySQL** permite consultar un servidor y **SQLite** abre un archivo local, ambos en modo de solo lectura. También puedes escribir `pg` y pulsar Intro. La app está disponible en español, inglés, alemán y chino simplificado.
 
 - ⌨️ **¿Era `created_at` o `created_on`?** Mientras escribes, el editor SQL te sugiere tablas y columnas de tu base de datos. Abre otra pestaña para comparar resultados sin perder la primera consulta.
-- 🔒 **Tus consultas van directas a tu base de datos.** En las conexiones remotas, ZackTable comprueba la identidad del servidor. Las consultas se ejecutan en transacciones de solo lectura. Sin cuenta de ZackTable, sin analíticas y sin procesos auxiliares en segundo plano.
-- ✏️ **¿Un valor incorrecto? Corrígelo ahí mismo.** Haz doble clic en una celda de cualquier tabla con clave primaria. No se escribe nada hasta que pulsas **⌘S**, revisas los cambios y los confirmas. Las bases de datos remotas empiezan bloqueadas. Para modificarlas, desbloquéalas con Touch ID o la contraseña de tu Mac.
-- 🧹 **Tu Mac, tus reglas.** Elige **Use Without Saving** para conservar el historial de las nuevas consultas solo en memoria o selecciona una carpeta para tu espacio de trabajo. Antes de desinstalar la app, abre **Settings → Prepare for Uninstall…** para revisar tus espacios de trabajo y preferencias y elegir cuáles borrar.
+- 🔒 **Revisa los datos antes de conectar.** El icono abre el formulario o el selector de archivos. La conexión con el servidor empieza cuando pulsas **Conectar**. No necesitas una cuenta de ZackTable y la app no recopila estadísticas de uso.
+- ✏️ **Edita una fila de PostgreSQL.** Haz doble clic en una celda editable de una tabla con clave primaria. Pulsa **⌘S** para revisar y confirmar los cambios. Las bases de datos remotas empiezan bloqueadas.
+- 🧹 **Tu Mac, tus reglas.** Elige **Usar sin guardar** para probar la app o selecciona una carpeta para tu espacio de trabajo de PostgreSQL. Antes de desinstalar, abre **Ajustes → Preparar desinstalación…** y elige qué espacios de trabajo y preferencias quieres borrar.
 
 ![ZackTable en vista dividida: a la izquierda, una consulta que combina dos tablas y sus resultados; a la derecha, la tabla orders, todo con datos de ejemplo](../Images/Preview.png)
 
@@ -38,11 +44,11 @@ Tu asistente de IA dice que el ticket está cerrado. ¿Seguro? Pulsa **⌘P**, e
 
 Quería saber adónde iban mis consultas y qué dejaba una app de bases de datos en mi Mac. Con ZackTable puedes comprobar ambas cosas.
 
-**¿Adónde van mis consultas?** ZackTable envía el SQL directamente al servidor PostgreSQL que elijas. No recibo tus consultas ni sus resultados, y tampoco puedo ver lo que consultas a través de la app. Tu servidor puede guardar un registro de las consultas.
+**¿Adónde van mis consultas?** Las consultas de PostgreSQL y MySQL van al servidor que elijas, que puede registrarlas. Las de SQLite se ejecutan en tu Mac. ZackTable no me envía tus consultas ni sus resultados.
 
-**¿Qué se queda en mi Mac?** Si guardas el espacio de trabajo, el archivo conserva en texto plano los datos de conexión y las consultas SQL enviadas, incluso las que fallaron. También guarda un registro de tus ediciones e importaciones, con los valores antiguos y nuevos de las celdas modificadas. No guarda los resultados de las consultas ni el contenido del campo de contraseña. Para localizar el archivo, abre **Settings → Local Data → Show in Finder**. Al borrar el historial local, podrían quedar datos en los registros del servidor, las copias de seguridad o las copias sincronizadas.
+**¿Qué se queda en mi Mac?** Las sesiones de MySQL y SQLite son temporales. Un espacio de trabajo guardado de PostgreSQL puede contener en texto plano los datos de conexión, el historial SQL si lo activas y un registro de cambios con los valores anteriores y nuevos. Se excluyen el campo de contraseña y las tablas de resultados. Revisa los datos locales en Ajustes antes de compartir archivos. Las copias sincronizadas y de seguridad pueden conservarse.
 
-**Haz la prueba.** Guarda un espacio de trabajo nuevo y ejecuta `SELECT 6 * 7` en una base de datos de prueba. Observa en un monitor de red a qué servidores se conecta ZackTable. Abre después el archivo del espacio de trabajo. Verás la consulta en el historial. El resultado `42` aparece en la tabla y no se guarda en el archivo.
+**Haz la prueba.** Ejecuta `SELECT 6 * 7` en una base de pruebas. Verás `42`. Si activas el historial en un espacio de trabajo guardado de PostgreSQL, encontrarás la consulta allí. Las exportaciones CSV y JSON de MySQL y SQLite incluyen los valores originales sin enmascarar.
 
 ## Construyamos ZackTable juntos
 

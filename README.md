@@ -14,6 +14,12 @@
   <a href="i18n/README.es.md">Español</a>
 </p>
 <p align="center">
+  <a href="https://github.com/ZackTableApp/ZackTable/releases/download/v2026.12.27-13/ZackTable-2026.12.27-13-arm64-preview.dmg"><strong>⬇ Download the Mac preview (.dmg)</strong></a> ·
+  <a href="https://github.com/ZackTableApp/ZackTable/releases/tag/v2026.12.27-13">Release notes and SHA-256</a><br>
+  <strong>2026.12.27 · Build 13</strong> · Apple silicon · macOS 14 or later<br>
+  <em>This test build uses an ad hoc signature and has no Apple notarization. macOS may block it on first launch.</em>
+</p>
+<p align="center">
   <a href="https://github.com/ZackTableApp/ZackTable/discussions/categories/ideas"><strong>Share an idea</strong></a> ·
   <a href="https://github.com/ZackTableApp/ZackTable/discussions/categories/q-a">Ask a question</a> ·
   <a href="https://github.com/ZackTableApp/ZackTable/issues/new?template=bug_report.md">Report a bug</a>
@@ -23,11 +29,11 @@ In German, *zack!* *【tsak】* means “just like that!”
 
 Your coding assistant says the ticket is closed. Is it? Press **⌘P**, type a few letters, and *zack!* There’s your table. Check the status, then look up the notes. Are both still there?
 
-**ZackTable** is a lightweight PostgreSQL client for Mac. I built it with SwiftUI and AppKit for a clean, native interface that’s quick to navigate and easy on the eyes. The app is available in English and German.
+**ZackTable** is a lightweight Mac database client built with SwiftUI and AppKit. Start with **New Connection** and pick an icon. Choose **PostgreSQL** to query and review edits, **MySQL** to browse a server read-only, or **SQLite** to open a local file read-only. You can also type `pg` and press Return. The app speaks English, German, Simplified Chinese and Spanish.
 
 - ⌨️ **Was it `created_at` or `created_on`?** The SQL editor suggests tables and columns from your database as you type. Open another tab to compare results without losing your first query.
-- 🔒 **Your queries go straight to your database.** Remote connections verify the server’s identity, and queries run in read-only transactions. No ZackTable account, no analytics, no background helper.
-- ✏️ **Found a wrong value? Fix it right there.** Double-click a cell in any table with a primary key. Nothing is written until you press **⌘S**, review the changes and confirm. Remote databases start locked, and you unlock them for changes with Touch ID or your Mac password.
+- 🔒 **Check before connecting.** Choosing an icon opens the settings or a file picker. Server connections start when you click **Connect**. There’s no ZackTable account or analytics service.
+- ✏️ **Edit a PostgreSQL row.** Double-click an editable cell in a table with a primary key. Press **⌘S** to review and confirm your changes. Remote databases start locked.
 - 🧹 **Your Mac, your rules.** Choose **Use Without Saving** to keep new query history in memory, or pick a folder for your workspace. Before uninstalling, open **Settings → Prepare for Uninstall…** to review and remove selected workspaces and preferences.
 
 ![ZackTable in split view: a query joining two tables with its results on the left, the orders table on the right, all with sample data](Images/Preview.png)
@@ -38,11 +44,11 @@ Your coding assistant says the ticket is closed. Is it? Press **⌘P**, type a f
 
 I wanted to know where my queries went and what a database app left on my Mac. I built ZackTable so you can check both.
 
-**Where do my queries go?** ZackTable sends SQL directly to the PostgreSQL server you choose. It sends no SQL or results to me, and I can’t watch your queries through the app. Your database server may keep its own logs.
+**Where do my queries go?** PostgreSQL and MySQL queries go to the server you choose. It may keep its own logs. SQLite queries run on your Mac. ZackTable sends me neither your queries nor your results.
 
-**What stays on my Mac?** A saved workspace stores connection details and submitted SQL in plain text, including failed queries. It also keeps a change log of your edits and imports, including the old and new values of edited cells. It excludes query results and the database password field. Open **Settings → Local Data → Show in Finder** to inspect the file. Server logs, backups and synced copies may outlast your local history.
+**What stays on my Mac?** MySQL and SQLite sessions are temporary. A saved PostgreSQL workspace can contain connection details, SQL history if enabled, and a change log with old and new values in plain text. The password field and result grids stay out of the workspace. Check **Settings → Local Data** before sharing a file. Backups and synced copies can outlast local history.
 
-**Check it yourself.** Create a saved test workspace and run `SELECT 6 * 7` on a test database. Use a network monitor to see which servers ZackTable contacts. Inspect the workspace file. The history contains the expression. The result `42` appears in the grid, with no result row saved in the file.
+**Try it.** Run `SELECT 6 * 7` on a test database. You should see `42`. If you enable PostgreSQL history in a saved workspace, look for the query there. Exported CSV and JSON files from MySQL and SQLite contain unmasked values.
 
 ## Let’s build ZackTable together
 

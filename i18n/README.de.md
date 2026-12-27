@@ -14,6 +14,12 @@
   <a href="README.es.md">Español</a>
 </p>
 <p align="center">
+  <a href="https://github.com/ZackTableApp/ZackTable/releases/download/v2026.12.27-13/ZackTable-2026.12.27-13-arm64-preview.dmg"><strong>⬇ Testversion für Mac laden (.dmg)</strong></a> ·
+  <a href="https://github.com/ZackTableApp/ZackTable/releases/tag/v2026.12.27-13">Versionshinweise und SHA-256</a><br>
+  <strong>2026.12.27 · Build 13</strong> · Apple Silicon · ab macOS 14<br>
+  <em>Diese Testversion hat eine Ad-hoc-Signatur und ist nicht von Apple notarisiert. macOS kann den ersten Start blockieren.</em>
+</p>
+<p align="center">
   <a href="https://github.com/ZackTableApp/ZackTable/discussions/categories/ideas"><strong>Idee teilen</strong></a> ·
   <a href="https://github.com/ZackTableApp/ZackTable/discussions/categories/q-a">Frage stellen</a> ·
   <a href="https://github.com/ZackTableApp/ZackTable/issues/new?template=bug_report.md">Fehler melden</a>
@@ -23,11 +29,11 @@ Auf Deutsch heißt *zack!* *【tsak】* so viel wie „und schon ist’s erledig
 
 Dein KI-Assistent sagt, das Ticket sei geschlossen. Stimmt das? Drück **⌘P**, tipp ein paar Buchstaben ein und *zack!* Schon ist die Tabelle da. Schau dir den Status an. Sind auch beide Notizen noch da?
 
-**ZackTable** ist ein schlanker PostgreSQL-Client für den Mac. Mit SwiftUI und AppKit habe ich eine native Mac-Oberfläche gestaltet, die angenehm fürs Auge ist und in der du dich schnell zurechtfindest. Die App gibt es auf Deutsch und Englisch.
+**ZackTable** ist eine schlanke Mac-App für Datenbanken, gebaut mit SwiftUI und AppKit. Klick auf **Neue Verbindung** und wähle ein Symbol. Mit **PostgreSQL** kannst du Daten abfragen und Änderungen prüfen. Mit **MySQL** liest du Daten vom Server, mit **SQLite** aus einer lokalen Datei. Beide sind schreibgeschützt. Du kannst auch `pg` eingeben und die Eingabetaste drücken. Die App gibt es auf Deutsch, Englisch, vereinfachtem Chinesisch und Spanisch.
 
 - ⌨️ **Hieß die Spalte `created_at` oder `created_on`?** Beim Tippen schlägt dir der SQL-Editor Tabellen und Spalten aus deiner Datenbank vor. Öffne einen zweiten Tab, um die Ergebnisse zu vergleichen. Deine erste Abfrage bleibt dabei erhalten.
-- 🔒 **Deine Abfragen gehen direkt an deine Datenbank.** Bei Remote-Verbindungen prüft ZackTable die Identität des Servers. Abfragen laufen in Transaktionen mit reinem Lesezugriff. Kein ZackTable-Konto, keine Nutzungsanalyse, kein Hilfsprogramm im Hintergrund.
-- ✏️ **Falscher Wert entdeckt? Korrigier ihn direkt.** Doppelklick auf eine Zelle, in jeder Tabelle mit Primärschlüssel. Geschrieben wird erst, wenn du **⌘S** drückst, die Änderungen prüfst und bestätigst. Entfernte Datenbanken sind zunächst gesperrt. Für Änderungen entsperrst du sie mit Touch ID oder deinem Mac-Passwort.
+- 🔒 **Erst prüfen, dann verbinden.** Ein Klick auf das Symbol öffnet das Formular oder die Dateiauswahl. Erst mit **Verbinden** startet die Serververbindung. Du brauchst kein ZackTable-Konto. Die App sammelt keine Nutzungsstatistiken.
+- ✏️ **Eine Zeile in PostgreSQL ändern.** Wähle eine Tabelle mit Primärschlüssel. Klick doppelt auf eine bearbeitbare Zelle. Mit **⌘S** kannst du Änderungen prüfen und bestätigen. Entfernte Datenbanken sind anfangs gesperrt.
 - 🧹 **Dein Mac, deine Regeln.** Wählst du **Ohne Speichern**, bleibt der Verlauf neuer Abfragen nur im Arbeitsspeicher. Du kannst auch einen Ordner für deinen Arbeitsbereich wählen. Unter **Einstellungen → Deinstallation vorbereiten…** kannst du vor der Deinstallation deine Arbeitsbereiche und Einstellungen prüfen und gezielt entfernen.
 
 ![ZackTable in geteilter Ansicht: links eine Abfrage über zwei Tabellen mit Ergebnissen, rechts die Tabelle orders, alles mit Beispieldaten](../Images/Preview.png)
@@ -38,11 +44,11 @@ Dein KI-Assistent sagt, das Ticket sei geschlossen. Stimmt das? Drück **⌘P**,
 
 Ich wollte wissen, wohin meine Abfragen gehen und was eine Datenbank-App auf meinem Mac hinterlässt. Mit ZackTable kannst du beides selbst prüfen.
 
-**Wohin gehen meine Abfragen?** ZackTable sendet SQL direkt an den PostgreSQL-Server, den du auswählst. Ich erhalte weder deine Abfragen noch die Ergebnisse und kann deine Abfragen über die App nicht mitlesen. Dein Datenbankserver kann sie protokollieren.
+**Wohin gehen meine Abfragen?** Abfragen für PostgreSQL und MySQL gehen an den Server, den du auswählst. Er kann sie protokollieren. SQLite läuft auf deinem Mac. ZackTable sendet mir weder Abfragen noch Ergebnisse.
 
-**Was bleibt auf meinem Mac?** Ein gespeicherter Arbeitsbereich enthält Verbindungsdaten und abgeschickte SQL-Abfragen im Klartext, auch fehlgeschlagene. Dazu kommt ein Protokoll deiner Änderungen und Importe, mit den alten und neuen Werten bearbeiteter Zellen. Abfrageergebnisse und das Passwort aus dem Passwortfeld werden dort nicht gespeichert. Unter **Einstellungen → Lokale Daten → Im Finder anzeigen** findest du die Datei. Auch nach dem Löschen des lokalen Verlaufs können Einträge in Serverprotokollen, Backups oder synchronisierten Kopien verbleiben.
+**Was bleibt auf meinem Mac?** MySQL und SQLite speichern keine Sitzung. Ein gespeicherter PostgreSQL-Arbeitsbereich kann Verbindungsdaten, den aktivierten SQL-Verlauf und ein Änderungsprotokoll mit alten und neuen Werten im Klartext enthalten. Das Passwortfeld und die Ergebnistabellen bleiben außen vor. Prüfe vor dem Teilen die lokalen Daten in den Einstellungen. Backups und synchronisierte Kopien können erhalten bleiben.
 
-**Probier es selbst aus.** Speichere einen neuen Testarbeitsbereich und führe `SELECT 6 * 7` in einer Testdatenbank aus. Sieh in einem Netzwerkmonitor nach, mit welchen Servern sich ZackTable verbindet. Öffne dann die Datei des Arbeitsbereichs. Im Verlauf steht die Abfrage. Das Ergebnis `42` siehst du in der Tabelle, die Ergebniszeile wird nicht mitgespeichert.
+**Probier es aus.** Führe `SELECT 6 * 7` in einer Testdatenbank aus. Du siehst `42`. Wenn du den Verlauf in einem gespeicherten PostgreSQL-Arbeitsbereich aktivierst, findest du dort die Abfrage. CSV- und JSON-Exporte aus MySQL und SQLite enthalten die Originalwerte.
 
 ## Lass uns ZackTable gemeinsam entwickeln
 
