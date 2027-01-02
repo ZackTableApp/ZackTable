@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Pitch an idea
+    url: https://github.com/ZackTableApp/ZackTable/discussions/categories/ideas
+    about: Tell me which five clicks should have been one.
+  - name: Ask a question
+    url: https://github.com/ZackTableApp/ZackTable/discussions/categories/q-a
+    about: Tell me what you’re trying to do and where you got stuck.

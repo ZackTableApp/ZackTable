@@ -1,0 +1,28 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Where did you get stuck?** A tiny example helps me follow along. Write in any language.
+
+        This discussion is public. Use made-up data and check screenshots. Leave out passwords, connection strings, customer data, workspace files and security reports.
+  - type: textarea
+    id: question
+    attributes:
+      label: What are you trying to do?
+      placeholder: I opened a SQLite file and found the table. How do I tell an empty string from SQL NULL?
+    validations:
+      required: true
+  - type: dropdown
+    id: database
+    attributes:
+      label: Which database are you using?
+      options:
+        - PostgreSQL
+        - MySQL
+        - SQLite
+        - General question
+  - type: input
+    id: versions
+    attributes:
+      label: Which versions are you running?
+      description: Include your ZackTable build, macOS and database version if they matter here.

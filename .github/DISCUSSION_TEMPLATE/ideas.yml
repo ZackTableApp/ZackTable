@@ -1,0 +1,14 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Which five clicks should have been one?** One sentence in any language is enough. If someone has already suggested it, I’d love to see your example in their thread.
+
+        This discussion is public. Use made-up data and check screenshots. Leave out passwords, connection strings, customer data, workspace files and security reports.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you change in ZackTable?
+      placeholder: I keep switching between two tabs to check one value. Could I pin that value beside my query?
+    validations:
+      required: true

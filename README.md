@@ -4,7 +4,7 @@
 <h1 align="center">ZackTable</h1>
 <p align="center">
   <strong>AI writes the code. You verify the data.</strong><br>
-  A native Mac database client for the AI coding era.
+  PostgreSQL · MySQL · SQLite<br>Handmade for Mac with SwiftUI and AppKit.
 </p>
 <p align="center">
   <strong>English</strong> ·
@@ -14,9 +14,9 @@
   <a href="i18n/README.es.md">Español</a>
 </p>
 <p align="center">
-  <a href="https://github.com/ZackTableApp/ZackTable/releases/download/v2026.12.27-13/ZackTable-2026.12.27-13-arm64-preview.dmg"><strong>⬇ Download the Mac preview (.dmg)</strong></a> ·
-  <a href="https://github.com/ZackTableApp/ZackTable/releases/tag/v2026.12.27-13">Release notes and SHA-256</a><br>
-  <strong>2026.12.27 · Build 13</strong> · Apple silicon · macOS 14 or later<br>
+  <a href="https://github.com/ZackTableApp/ZackTable/releases/download/v2027.01.02-16/ZackTable-2027.01.02-16-arm64-preview.dmg"><strong>⬇ Download the Mac preview (.dmg)</strong></a> ·
+  <a href="https://github.com/ZackTableApp/ZackTable/releases/tag/v2027.01.02-16">Release notes and SHA-256</a><br>
+  <strong>2027.01.02 · Build 16</strong> · Apple silicon · macOS 14 or later<br>
   <em>This test build uses an ad hoc signature and has no Apple notarization. macOS may block it on first launch.</em>
 </p>
 <p align="center">
@@ -27,54 +27,62 @@
 
 In German, *zack!* *【tsak】* means “just like that!”
 
-Your coding assistant says the ticket is closed. Is it? Press **⌘P**, type a few letters, and *zack!* There’s your table. Check the status, then look up the notes. Are both still there?
+I’m an indie developer living in Germany. I built ZackTable for the minute after the tests go green, when I still want to check one thing in the database.
 
-**ZackTable** is a lightweight Mac database client built with SwiftUI and AppKit. Start with **New Connection** and pick an icon. Choose **PostgreSQL** to query and review edits, **MySQL** to browse a server read-only, or **SQLite** to open a local file read-only. You can also type `pg` and press Return. The app speaks English, German, Simplified Chinese and Spanish.
+> “Ticket #42 is closed.” Great. Did we keep both notes?
 
-- ⌨️ **Was it `created_at` or `created_on`?** The SQL editor suggests tables and columns from your database as you type. Open another tab to compare results without losing your first query.
-- 🔒 **Check before connecting.** Choosing an icon opens the settings or a file picker. Server connections start when you click **Connect**. There’s no ZackTable account or analytics service.
-- ✏️ **Edit a PostgreSQL row.** Double-click an editable cell in a table with a primary key. Press **⌘S** to review and confirm your changes. Remote databases start locked.
-- 🧹 **Your Mac, your rules.** Choose **Use Without Saving** to keep new query history in memory, or pick a folder for your workspace. Before uninstalling, open **Settings → Prepare for Uninstall…** to review and remove selected workspaces and preferences.
+That’s my favorite kind of debugging. One tiny question, one shortcut, two rows to check. Press **⌘P** to jump to a table, select a row and open the inspector. If there’s a foreign key, follow it to the related record.
 
-![ZackTable in split view: a query joining two tables with its results on the left, the orders table on the right, all with sample data](Images/Preview.png)
+![ZackTable in split view with a query and a table of sample orders](Images/Preview.png)
 
 <p align="center"><strong>Fast. Native. Beautiful. Private. Simple.</strong></p>
 
-## Why I built ZackTable
+## Try it on your Mac
 
-I wanted to know where my queries went and what a database app left on my Mac. I built ZackTable so you can check both.
+Open **New Connection** and pick PostgreSQL, MySQL or a local SQLite file. Start with a test database. Pick **Use Without Saving** if you just want to look around.
 
-**Where do my queries go?** PostgreSQL and MySQL queries go to the server you choose. It may keep its own logs. SQLite queries run on your Mac. ZackTable sends me neither your queries nor your results.
+Here’s a little test for the SQL editor. It runs on all three engines without creating a table.
 
-**What stays on my Mac?** MySQL and SQLite sessions are temporary. A saved PostgreSQL workspace can contain connection details, SQL history if enabled, and a change log with old and new values in plain text. The password field and result grids stay out of the workspace. Check **Settings → Local Data** before sharing a file. Backups and synced copies can outlast local history.
+```sql
+SELECT 42 AS ticket_id, 'closed' AS status, NULL AS assignee, '' AS note;
+```
 
-**Try it.** Run `SELECT 6 * 7` on a test database. You should see `42`. If you enable PostgreSQL history in a saved workspace, look for the query there. Exported CSV and JSON files from MySQL and SQLite contain unmasked values.
+Look at the last two fields in the inspector. One is SQL `NULL`. The other is empty text. Those two can look identical in a grid and mean very different things to your code.
+
+## What’s in this preview?
+
+- **Browse and edit.** Inspect columns, keys and indexes. Review table changes before saving. MySQL and SQLite start locked. You can enable table editing for the session. Their SQL editors remain read-only.
+- **Check a change.** On PostgreSQL, pin a baseline, rerun a query and compare the results. Save a recurring check with Verify.
+- **Share a smaller example.** With Shield, choose the columns and masking rules yourself. Review the sample before sharing. Masking alone can’t guarantee anonymity.
+
+## What stays on my Mac?
+
+Queries go to the server you choose, or to your local SQLite file. A server may keep logs. There’s no ZackTable account or analytics service. I don’t receive your SQL or results. If you send a sample to an external assistant, its provider can receive that sample.
+
+New workspaces are saved without encryption. They can include connection details, SQL drafts, history and previous values from edits, depending on your settings. Review **Settings → General** before sharing a file. Disconnect first, then use **Prepare for Uninstall…** to review and remove local app data. Exports, backups and synced copies can outlive it.
 
 ## Let’s build ZackTable together
 
-💡 **Your first contribution could be one sentence.**
+I write the Swift. You know which five clicks should have been one. 😉
 
-I’m a developer living in Germany. My AI coding assistant can write Swift, but it’s never sighed and said, “Do I really have to click that five times?” You probably have. 😉
+- 💡 [Pitch an idea](https://github.com/ZackTableApp/ZackTable/discussions/categories/ideas) — “I keep switching between these two tabs just to check one value.”
+- 🙋 [Ask a question](https://github.com/ZackTableApp/ZackTable/discussions/categories/q-a) — Tell me the database engine and where you got stuck.
+- 🐛 [Report a bug](https://github.com/ZackTableApp/ZackTable/issues/new?template=bug_report.md) — A tiny example I can run beats a page of logs.
+- 🛠️ [Show what you built](https://github.com/ZackTableApp/ZackTable/discussions/categories/show-and-tell) — Share a clever verification query using made-up data.
 
-What I love about open source is that anyone can help shape the tools they use. ZackTable’s source code is private, but the conversation is open.
-
-> “Could I click `customer_id` on an order and jump straight to that customer?”
-
-[Share your idea](https://github.com/ZackTableApp/ZackTable/discussions/categories/ideas) in any language. No code or pull request needed.
+Any language is welcome. The app’s source is private. You can shape it right here without writing a line of Swift.
 
 > 🎁 **If I adopt your idea, you’ll get free lifetime access to ZackTable**, including the same updates as paying customers.
 
-If Apple allows promo codes for this program, I’ll send yours privately when ZackTable launches on the Mac App Store. I’ll confirm the delivery method before launch.
-
 <details>
-<summary><strong>From your first suggestion to your free copy</strong></summary>
+<summary><strong>How the idea program works</strong></summary>
 
-1. **Tell me what slowed you down.** What were you trying to do? How would you like it to work? If someone has already suggested it, add your example to their thread.
-2. **Follow the idea.** If I adopt it, I’ll reply in the thread with what I plan to change. When it ships, I’ll come back with the version number and steps to try it.
-3. **Get the full app.** If you receive a code, [redeem it in the Mac App Store](https://support.apple.com/guide/app-store/redeem-a-gift-card-or-download-code-fir075860b0c/mac) before it expires. No purchase, rating or review is required.
+1. Describe what you tried and where it slowed you down. If a thread exists, add your example there.
+2. If I adopt the idea, I’ll reply in the thread. When it ships, I’ll post the build number and how to try it.
+3. I’ll confirm delivery before the Mac App Store launch. If Apple allows promo codes for this program, I’ll send yours privately. [Redeem it](https://support.apple.com/guide/app-store/redeem-a-gift-card-or-download-code-fir075860b0c/mac) before it expires. No purchase, rating or review is required.
 
 </details>
 
-**Keep private data out of public posts.** Use fictional examples and check screenshots before sharing them. Leave out passwords, connection strings, customer data and workspace files.
+**Posts are public.** Use fictional examples and check screenshots before sharing. Leave out passwords, connection strings, customer data, workspace files and security reports.
 
-<p align="center"><strong>Code fast. Check faster. Zack! ⚡</strong></p>
+<p align="center"><strong>Code fast. Check faster. Zack! ⚡⚡</strong></p>

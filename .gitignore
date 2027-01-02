@@ -16,4 +16,9 @@
 /.github/*
 !/.github/ISSUE_TEMPLATE/
 /.github/ISSUE_TEMPLATE/*
-!/.github/ISSUE_TEMPLATE/*.md
+!/.github/ISSUE_TEMPLATE/bug_report.md
+!/.github/ISSUE_TEMPLATE/config.yml
+!/.github/DISCUSSION_TEMPLATE/
+/.github/DISCUSSION_TEMPLATE/*
+!/.github/DISCUSSION_TEMPLATE/ideas.yml
+!/.github/DISCUSSION_TEMPLATE/q-a.yml

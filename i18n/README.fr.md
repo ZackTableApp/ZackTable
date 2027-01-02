@@ -4,7 +4,7 @@
 <h1 align="center">ZackTable</h1>
 <p align="center">
   <strong>AI writes the code. You verify the data.</strong><br>
-  Un client de bases de données natif pour Mac, pensé pour le développement avec l’IA.
+  PostgreSQL · MySQL · SQLite<br>Une app Mac que je façonne à la main avec SwiftUI et AppKit.
 </p>
 <p align="center">
   <a href="../README.md">English</a> ·
@@ -14,9 +14,9 @@
   <a href="README.es.md">Español</a>
 </p>
 <p align="center">
-  <a href="https://github.com/ZackTableApp/ZackTable/releases/download/v2026.12.27-13/ZackTable-2026.12.27-13-arm64-preview.dmg"><strong>⬇ Télécharger la version d’essai pour Mac (.dmg)</strong></a> ·
-  <a href="https://github.com/ZackTableApp/ZackTable/releases/tag/v2026.12.27-13">Notes de version et SHA-256</a><br>
-  <strong>2026.12.27 · Build 13</strong> · Puce Apple · macOS 14 ou version ultérieure<br>
+  <a href="https://github.com/ZackTableApp/ZackTable/releases/download/v2027.01.02-16/ZackTable-2027.01.02-16-arm64-preview.dmg"><strong>⬇ Télécharger la version d’essai pour Mac (.dmg)</strong></a> ·
+  <a href="https://github.com/ZackTableApp/ZackTable/releases/tag/v2027.01.02-16">Notes de version et SHA-256</a><br>
+  <strong>2027.01.02 · Build 16</strong> · Puce Apple · macOS 14 ou version ultérieure<br>
   <em>Cette version d’essai porte une signature ad hoc et n’a pas été notariée par Apple. macOS peut bloquer le premier lancement.</em>
 </p>
 <p align="center">
@@ -27,54 +27,62 @@
 
 En allemand, *zack !* *【tsak】* veut dire « et hop ! »
 
-Votre assistant IA vous dit que le ticket est clos. Vraiment ? Appuyez sur **⌘P**, tapez quelques lettres et *zack !* Voilà votre table. Vérifiez le statut, puis les notes associées. Sont-elles toujours là toutes les deux ?
+Je suis développeur indépendant et je vis en Allemagne. J’ai créé ZackTable pour ce petit moment où tous les tests sont au vert et où j’ai quand même envie de vérifier un dernier détail dans la base.
 
-**ZackTable** est une app Mac légère et native, développée avec SwiftUI et AppKit. Cliquez sur **New Connection** et choisissez une icône. Avec **PostgreSQL**, vous pouvez interroger une base et vérifier vos modifications. **MySQL** permet de consulter un serveur et **SQLite** d’ouvrir un fichier local, tous deux en lecture seule. Vous pouvez aussi saisir `pg` puis appuyer sur Retour. L’app est disponible en anglais, allemand, chinois simplifié et espagnol.
+> « Le ticket #42 est clos. » Parfait. Et les deux notes, elles sont toujours là ?
 
-- ⌨️ **C’était `created_at` ou `created_on` ?** Au fil de la frappe, l’éditeur SQL vous suggère les tables et les colonnes de votre base. Ouvrez un autre onglet pour comparer les résultats sans perdre votre première requête.
-- 🔒 **Vérifiez avant de vous connecter.** Cliquez sur une icône pour ouvrir un formulaire ou choisir un fichier. La connexion au serveur démarre quand vous cliquez sur **Connect**. Aucun compte ZackTable ni collecte de statistiques d’utilisation.
-- ✏️ **Modifier une ligne PostgreSQL.** Double-cliquez sur une cellule modifiable d’une table ayant une clé primaire. Appuyez sur **⌘S** pour vérifier et confirmer les changements. Les bases distantes sont verrouillées au départ.
-- 🧹 **Votre Mac, vos règles.** Choisissez **Use Without Saving** pour conserver l’historique de vos nouvelles requêtes uniquement en mémoire vive, ou sélectionnez un dossier pour votre espace de travail. Avant de désinstaller l’app, ouvrez **Settings → Prepare for Uninstall…** pour passer en revue vos espaces de travail et vos préférences. Vous choisissez ce que vous voulez supprimer.
+C’est le genre de débogage que je préfère. Une petite question, un raccourci, deux lignes à vérifier. Appuyez sur **⌘P** pour accéder à une table, sélectionnez une ligne et ouvrez l’inspecteur. S’il y a une clé étrangère, suivez-la jusqu’à l’enregistrement associé.
 
-![ZackTable en vue partagée : à gauche, une requête joignant deux tables et ses résultats ; à droite, la table orders, avec des données fictives](../Images/Preview.png)
+![ZackTable en vue partagée avec une requête et une table de commandes fictives](../Images/Preview.png)
 
 <p align="center"><strong>Fast. Native. Beautiful. Private. Simple.</strong></p>
 
-## Pourquoi j’ai créé ZackTable
+## Faites un essai sur votre Mac
 
-Je voulais savoir où allaient mes requêtes et ce qu’une app de base de données laissait sur mon Mac. Avec ZackTable, vous pouvez le vérifier vous-même.
+Cliquez sur **New Connection** et choisissez PostgreSQL, MySQL ou un fichier SQLite local. Commencez par une base de test. Pour faire un simple tour de l’app, choisissez **Use Without Saving**.
 
-**Où vont mes requêtes ?** Les requêtes PostgreSQL et MySQL vont au serveur que vous choisissez. Il peut les consigner. SQLite exécute les requêtes sur votre Mac. ZackTable ne m’envoie ni vos requêtes ni leurs résultats.
+Voici une petite requête pour essayer l’éditeur SQL. Elle fonctionne sur les trois moteurs sans créer de table.
 
-**Que reste-t-il sur mon Mac ?** Les sessions MySQL et SQLite sont temporaires. Un espace de travail PostgreSQL enregistré peut contenir en clair les paramètres de connexion, l’historique SQL si vous l’activez et un journal des modifications avec les anciennes et nouvelles valeurs. Le champ du mot de passe et les tableaux de résultats en sont exclus. Consultez **Settings → Local Data** avant de partager un fichier. Les sauvegardes et copies synchronisées peuvent subsister.
+```sql
+SELECT 42 AS ticket_id, 'closed' AS status, NULL AS assignee, '' AS note;
+```
 
-**Faites le test.** Exécutez `SELECT 6 * 7` dans une base de test. Vous verrez `42`. Si vous activez l’historique dans un espace PostgreSQL enregistré, vous y retrouverez la requête. Les exports CSV et JSON de MySQL et SQLite contiennent les valeurs d’origine sans masquage.
+Regardez les deux derniers champs dans l’inspecteur. L’un contient la valeur SQL `NULL`, l’autre une chaîne vide. Dans une grille, les deux peuvent sembler identiques. Pour votre code, ça peut tout changer.
+
+## Que propose cette version d’essai ?
+
+- **Parcourez et modifiez vos données.** Examinez les colonnes, les clés et les index. Vérifiez vos modifications avant de les enregistrer. MySQL et SQLite sont verrouillés au départ. Vous pouvez activer la modification des tables pour la session en cours. Les éditeurs SQL de ces deux moteurs restent en lecture seule.
+- **Vérifiez un changement.** Avec PostgreSQL, épinglez un résultat comme référence, relancez la requête et comparez les résultats. Enregistrez vos vérifications récurrentes avec Verify.
+- **Partagez un petit échantillon.** Avec Shield, vous choisissez les colonnes et les règles de masquage. Vérifiez l’échantillon avant de le partager. Le masquage seul ne garantit pas l’anonymat.
+
+## Que reste-t-il sur mon Mac ?
+
+Vos requêtes sont envoyées au serveur de votre choix ou exécutées sur votre fichier SQLite local. Le serveur peut les consigner. Aucun compte ZackTable n’est nécessaire et l’app n’utilise aucun service d’analyse d’audience. Je ne reçois ni votre SQL ni vos résultats. Si vous envoyez un échantillon à un assistant externe, son fournisseur peut le recevoir.
+
+Les nouveaux espaces de travail sont enregistrés sans chiffrement. Selon vos réglages, ils peuvent contenir les paramètres de connexion, des brouillons SQL, l’historique et les anciennes valeurs des champs modifiés. Consultez **Settings → General** avant de partager un fichier. Déconnectez-vous d’abord. **Prepare for Uninstall…** permet ensuite d’examiner et de supprimer les données locales de l’app. Les exports, sauvegardes et copies synchronisées peuvent subsister.
 
 ## Construisons ZackTable ensemble
 
-💡 **Une seule phrase peut suffire pour votre première contribution.**
+J’écris le code Swift. Vous savez où vous cliquez cinq fois alors qu’une seule devrait suffire. 😉
 
-Je suis développeur et je vis en Allemagne. Mon assistant IA sait coder en Swift, mais je ne l’ai jamais entendu dire en soupirant « Il faut vraiment que je clique cinq fois pour ça ? » Ça vous rappelle quelque chose ? 😉
+- 💡 [Proposez une idée](https://github.com/ZackTableApp/ZackTable/discussions/categories/ideas) — « Je passe sans arrêt d’un onglet à l’autre juste pour vérifier une valeur. »
+- 🙋 [Posez une question](https://github.com/ZackTableApp/ZackTable/discussions/categories/q-a) — Quel moteur utilisez-vous et à quelle étape avez-vous bloqué ?
+- 🐛 [Signalez un bug](https://github.com/ZackTableApp/ZackTable/issues/new?template=bug_report.md) — Un petit exemple que je peux exécuter m’aide plus qu’une page de logs.
+- 🛠️ [Montrez ce que vous avez créé](https://github.com/ZackTableApp/ZackTable/discussions/categories/show-and-tell) — Partagez une requête de vérification astucieuse avec des données fictives.
 
-Ce que j’aime dans l’open source, c’est que chacun peut faire évoluer les outils qu’il utilise. Le code source de ZackTable est privé, mais la discussion est ouverte à tous.
-
-> « Dans une commande, est-ce que je pourrais cliquer sur `customer_id` pour ouvrir directement la fiche du client ? »
-
-[Partagez votre idée](https://github.com/ZackTableApp/ZackTable/discussions/categories/ideas) dans la langue de votre choix. Pas besoin d’écrire du code ni d’ouvrir une pull request.
+Écrivez dans la langue de votre choix. Le code source de l’app est privé. Ici, vous pouvez faire évoluer ZackTable sans écrire une seule ligne de Swift.
 
 > 🎁 **Si je retiens votre idée, vous pourrez utiliser ZackTable gratuitement à vie**, avec les mêmes mises à jour que les personnes qui ont acheté l’app.
 
-Si Apple autorise les codes promotionnels pour ce programme, je vous enverrai le vôtre en privé dès la sortie de ZackTable sur le Mac App Store. Je vous confirmerai avant le lancement comment obtenir l’app.
-
 <details>
-<summary><strong>De votre première idée à votre exemplaire gratuit</strong></summary>
+<summary><strong>Comment fonctionne le programme d’idées ?</strong></summary>
 
-1. **Dites-moi ce qui vous a ralenti.** Que cherchiez-vous à faire ? Comment aimeriez-vous que ça fonctionne ? Si quelqu’un a déjà proposé cette idée, ajoutez votre exemple à la discussion.
-2. **Suivez la discussion.** Si je retiens votre idée, je vous y répondrai pour expliquer ce que je compte changer. Une fois la modification publiée, j’y indiquerai le numéro de version et la marche à suivre pour l’essayer.
-3. **Obtenez la version complète de l’app.** Si vous recevez un code, [utilisez-le dans le Mac App Store](https://support.apple.com/fr-fr/guide/app-store/fir075860b0c/mac) avant son expiration. Aucun achat, aucune note ni aucun avis ne sont nécessaires.
+1. Dites-moi ce que vous avez essayé et ce qui vous a ralenti. Si une discussion existe déjà, ajoutez-y votre exemple.
+2. Si je retiens votre idée, je vous répondrai dans la discussion. À la sortie de la nouvelle version, j’y indiquerai le numéro de build et la marche à suivre pour essayer la modification.
+3. Je vous confirmerai comment obtenir l’app avant sa sortie sur le Mac App Store. Si Apple autorise les codes promotionnels pour ce programme, je vous enverrai le vôtre en privé. [Utilisez-le](https://support.apple.com/fr-fr/guide/app-store/fir075860b0c/mac) avant son expiration. Aucun achat, aucune note ni aucun avis ne sont nécessaires.
 
 </details>
 
-**Ne publiez pas de données privées.** Utilisez des exemples fictifs et vérifiez vos captures d’écran avant de les publier. Ne partagez ni mots de passe, ni chaînes de connexion, ni données clients, ni fichiers d’espace de travail.
+**Les messages sont publics.** Utilisez des exemples fictifs et vérifiez vos captures d’écran avant de les publier. Ne partagez ni mots de passe, ni chaînes de connexion, ni données clients, ni fichiers d’espace de travail, ni rapports de sécurité.
 
-<p align="center"><strong>Code fast. Check faster. Zack! ⚡</strong></p>
+<p align="center"><strong>Code fast. Check faster. Zack! ⚡⚡</strong></p>
